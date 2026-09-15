@@ -16,7 +16,7 @@ export default function App() {
     <Button title="Back" testID="sonny-back" onPress={() => setEmbedded(false)} />
     <SonnyChat style={styles.chat} testID="sonny-chat" />
   </View>;
-  return <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+  return <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
     <Text style={styles.heading}>Sonny visitor chat</Text>
     <Text>Preview · {Platform.OS} · SDK {Sonny.version}</Text>
     <Text>Use the app key registered for this platform and bundle ID.</Text>
