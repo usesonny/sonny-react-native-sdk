@@ -1,0 +1,36 @@
+{
+  "name": "@usesonny/react-native-sdk",
+  "version": "0.1.0",
+  "description": "Sonny visitor chat for React Native, backed by the native Sonny SDKs",
+  "license": "MIT",
+  "author": "Sonny <support@usesonny.com>",
+  "homepage": "https://github.com/usesonny/sonny-react-native-sdk#readme",
+  "repository": { "type": "git", "url": "https://github.com/usesonny/sonny-react-native-sdk.git" },
+  "bugs": { "url": "https://github.com/usesonny/sonny-react-native-sdk/issues" },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "react-native": "src/index.tsx",
+  "files": ["src", "lib", "ios", "android", "*.podspec", "react-native.config.js", "!**/build", "!**/*.test.ts"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "codegen": "node node_modules/react-native/scripts/generate-codegen-artifacts.js -p . -o .codegen -t all -s library"
+  },
+  "peerDependencies": { "react": "^19.2.3", "react-native": "^0.86.0" },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "typescript": "^6.0.3",
+    "vitest": "^4.0.18"
+  },
+  "codegenConfig": {
+    "name": "SonnyReactNativeSpec",
+    "type": "all",
+    "jsSrcsDir": "src",
+    "android": { "javaPackageName": "com.usesonny.reactnative" },
+    "ios": { "components": { "SonnyChat": { "className": "SonnyChatComponentView" } } }
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+lib/
+.codegen/
+build/
+Pods/
+.gradle/
+.cxx/
+local.properties
+*.xcuserstate
+xcuserdata/
+.DS_Store
+.env*
+*.p8
+*.pem
+*service-account*.json
+example/ios/.xcode.env.local

@@ -1,0 +1,89 @@
+name: React Native SDK
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  javascript:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run codegen
+      - run: npm pack --dry-run
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: react-native
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: react-native
+      - uses: actions/checkout@v7
+        with:
+          repository: usesonny/sonny-android-sdk
+          ref: 7ebb16d35666d4402fcf1505d10b1c16df6dee14
+          path: android
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: react-native/package-lock.json
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install Android build tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0' 'ndk;27.1.12297006'
+      - run: npm ci
+      - run: npm ci
+        working-directory: react-native/example
+      - run: npx tsc --noEmit
+        working-directory: react-native/example
+      - name: Bundle example JavaScript
+        run: npx react-native bundle --entry-file index.js --platform android --dev false --bundle-output /tmp/sonny-example.android.js --assets-dest /tmp/sonny-example-assets
+        working-directory: react-native/example
+      - run: ./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a
+        working-directory: react-native/example/android
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: react-native
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: react-native
+      - uses: actions/checkout@v7
+        with:
+          repository: usesonny/sonny-ios-sdk
+          ref: 55f3ab9ada364424880290518913f1ac6fb7559a
+          path: ios
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: react-native/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: react-native/example
+      - run: pod install
+        working-directory: react-native/example/ios
+      - name: Build iOS example
+        run: xcodebuild -workspace SonnyExample.xcworkspace -scheme SonnyExample -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=YES build
+        working-directory: react-native/example/ios
