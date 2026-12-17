@@ -8,7 +8,7 @@ Visitor support chat for your React Native app, using the [Sonny iOS](https://gi
 
 - React Native **0.86.x**, New Architecture, React 19.2.3. The example pins 0.86.3. Other React Native versions have not been validated.
 - iOS minimum version required by your React Native release; Android API 24+.
-- Node 22.13+ or 24.3+, Xcode, CocoaPods 1.16.2+, JDK 21 and Android SDK 36 for the example.
+- Node 26.15.1 (`.node-version`), Xcode, CocoaPods 1.16.2+, JDK 21 and Android SDK 36 for the example.
 - A public Sonny app key for **each platform**, registered against your app's bundle/application ID.
 
 ## Install in your app
